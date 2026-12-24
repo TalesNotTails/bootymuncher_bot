@@ -27,6 +27,7 @@ RUN set -eux; \
 
 ENV EDITOR="nvim"
 
+<<<<<<< HEAD
 # --- Global npm tools: language servers, linting, formatting, opencode ------
 # TypeScript stays on 6: version 7 dropped `tsserver`, which
 # typescript-language-server needs.
@@ -50,6 +51,11 @@ RUN mkdir -p \
 
 # Add the Neovim config and pre-install its plugins.
 COPY --chown=node:node nvim /home/node/.config/nvim
+=======
+# Neovim config with ESLint/TypeScript LSP
+COPY nvim /home/node/.config/nvim
+ENV EDITOR="nvim ."
+>>>>>>> origin/dev
 RUN nvim --headless "+Lazy! sync" +qa || true
 
 # Switch back so features (common-utils) install as root.
