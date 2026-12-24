@@ -3,15 +3,27 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
+
+  // Work as the non-root "node" user that ships with the Node image.
+  "remoteUser": "node",
+
+  // Kubernetes workspaces do not need local host UID remapping.
+  "updateRemoteUserUID": false,
+
+  // Adds zsh, Oh My Zsh and passwordless sudo.
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2.5.6": {
-      "installZsh": true,
-      "installOhMyZsh": true,
-      "installOhMyZshConfig": true,
-      "configureZshAsDefaultShell": true,
-      "upgradePackages": true
+      "username": "node",
+      "configureZshAsDefaultShell": true
     }
   },
+<<<<<<< HEAD
+
+  // Run once, after the container is first created.
+  "postCreateCommand": {
+    "npm": "npm install"
+  }
+=======
   "remoteUser": "node",
   "postCreateCommand": {
     "npm": "npm install"
@@ -21,4 +33,5 @@
     "source=opencode-data,target=/home/node/.local/share/opencode,type=volume"
   ],
   "runArgs": ["--security-opt=label=disable"]
+>>>>>>> origin/dev
 }
